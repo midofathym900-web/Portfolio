@@ -513,14 +513,14 @@
         </p>
       </section>
 
-      <!-- Primary Save Contact CTA -->
-      <button class="save-btn" id="saveContactBtn" type="button">
+      <!-- Primary Save Contact CTA (opens phone dialer with number ready to save) -->
+      <a class="save-btn" id="saveContactBtn" href="tel:+201102345954">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/>
           <line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/>
         </svg>
         Save Contact
-      </button>
+      </a>
 
       <!-- One-Tap Actions -->
       <div class="quick-grid">
@@ -642,53 +642,6 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
     }
-
-    // Open phone's native "Add Contact" screen directly (no file download)
-    document.getElementById('saveContactBtn').addEventListener('click', async () => {
-      const ua = navigator.userAgent || '';
-
-      if (/Android/i.test(ua)) {
-        // Opens native Android Contacts "Create Contact" screen pre-filled
-        const intentUrl =
-          'intent://#Intent;' +
-          'action=android.intent.action.INSERT;' +
-          'type=vnd.android.cursor.dir/contact;' +
-          'S.name=' + encodeURIComponent('Mohammed Safan') + ';' +
-          'S.phone=' + encodeURIComponent('+201102345954') + ';' +
-          'S.email=' + encodeURIComponent('mohamed.safan.professional@gmail.com') + ';' +
-          'S.job_title=' + encodeURIComponent('Biomedical Engineer') + ';' +
-          'S.postal=' + encodeURIComponent('Mansoura, Egypt') + ';' +
-          'end';
-        window.location.href = intentUrl;
-        return;
-      }
-
-      if (/iPad|iPhone|iPod/i.test(ua)) {
-        // Opens native iOS Contact Card sheet directly in Safari (no file saved)
-        const vcard = [
-          'BEGIN:VCARD',
-          'VERSION:3.0',
-          'N:Safan;Mohammed;Fathy;;',
-          'FN:Mohammed Safan',
-          'TITLE:Biomedical Engineer',
-          'TEL;TYPE=CELL,VOICE:+201102345954',
-          'EMAIL;TYPE=INTERNET,WORK:mohamed.safan.professional@gmail.com',
-          'URL:https://midofathym900-web.github.io/Portfolio/',
-          'ADR;TYPE=WORK:;;Mansoura;;;Egypt',
-          'END:VCARD'
-        ].join('\r\n');
-        window.location.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
-        return;
-      }
-
-      // Desktop fallback: copy number without downloading anything
-      try {
-        await navigator.clipboard.writeText('+201102345954');
-        showToast('Number copied: +201102345954');
-      } catch {
-        window.location.href = 'tel:+201102345954';
-      }
-    });
 
     // Copy buttons
     document.querySelectorAll('[data-copy]').forEach((btn) => {
